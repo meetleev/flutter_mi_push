@@ -1,6 +1,6 @@
 name: mi_push
 description: "Lightweight Flutter plugin for xiaomi push integration. Simplifies push notifications on xiaomi devices, supporting token registration, message receiving, and callback handling."
-version: 0.0.1
+version: 0.0.2
 homepage: https://github.com/meetleev
 repository: https://github.com/meetleev/flutter_mi_push
 topics:
