@@ -1,13 +1,15 @@
 import 'package:pigeon/pigeon.dart';
 
-@ConfigurePigeon(PigeonOptions(
-  dartOut: 'lib/src/messages.g.dart',
-  dartOptions: DartOptions(),
-  kotlinOut: 'android/src/main/kotlin/com/skyza/mi_push/Messages.g.kt',
-  kotlinOptions: KotlinOptions(),
-  copyrightHeader: 'pigeons/copyright.txt',
-  dartPackageName: 'mi_push',
-))
+@ConfigurePigeon(
+  PigeonOptions(
+    dartOut: 'lib/src/messages.g.dart',
+    dartOptions: DartOptions(),
+    kotlinOut: 'android/src/main/kotlin/com/skyza/mi_push/Messages.g.kt',
+    kotlinOptions: KotlinOptions(),
+    copyrightHeader: 'pigeons/copyright.txt',
+    dartPackageName: 'mi_push',
+  ),
+)
 enum LogLevel { verbose, debug, info, warn, error, off }
 
 @HostApi()
@@ -54,12 +56,13 @@ abstract class PushInterface {
   void unsubscribe(String topic, [String? category]);
 
   /// 设置允许推送时间 API,  category 周日为0,周一为1,以此类推, startHour 开始时间,24小时制, endHour 结束时间,24小时制
-  void setPushTime(
-      {required int startHour,
-      required int startMin,
-      required int endHour,
-      required int endMin,
-      String? category});
+  void setPushTime({
+    required int startHour,
+    required int startMin,
+    required int endHour,
+    required int endMin,
+    String? category,
+  });
 
   /// 获取当前设备的当前应用的唯一标识，后台可基于此标识发送通知
   @async

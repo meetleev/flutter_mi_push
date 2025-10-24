@@ -1,7 +1,6 @@
 import 'package:mi_push/src/messages.g.dart';
 
 export 'src/messages.g.dart';
-    
 
 class MiPush {
   final PushInterface _pushInterface = PushInterface();
@@ -62,19 +61,20 @@ class MiPush {
   /// 获取当前设备的当前应用的唯一标识，后台可基于此标识发送通知
   Future<String> getRegId() => _pushInterface.getRegId();
 
-  /// 获取MSP推送服务状态
-  Future<void> setPushTime(
-          {required int startHour,
-          int startMin = 0,
-          required int endHour,
-          int endMin = 0,
-          String? category}) =>
-      _pushInterface.setPushTime(
-          startHour: startHour,
-          startMin: startMin,
-          endHour: endHour,
-          endMin: endMin,
-          category: category);
+  /// 设置允许推送时间
+  Future<void> setPushTime({
+    required int startHour,
+    int startMin = 0,
+    required int endHour,
+    int endMin = 0,
+    String? category,
+  }) => _pushInterface.setPushTime(
+    startHour: startHour,
+    startMin: startMin,
+    endHour: endHour,
+    endMin: endMin,
+    category: category,
+  );
 
   /// 客户端设置的别名列表
   Future<List<String>> getAllAlias() => _pushInterface.getAllAlias();
