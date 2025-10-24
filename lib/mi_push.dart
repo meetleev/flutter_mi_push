@@ -68,13 +68,14 @@ class MiPush {
     required int endHour,
     int endMin = 0,
     String? category,
-  }) => _pushInterface.setPushTime(
-    startHour: startHour,
-    startMin: startMin,
-    endHour: endHour,
-    endMin: endMin,
-    category: category,
-  );
+  }) =>
+      _pushInterface.setPushTime(
+        startHour: startHour,
+        startMin: startMin,
+        endHour: endHour,
+        endMin: endMin,
+        category: category,
+      );
 
   /// 客户端设置的别名列表
   Future<List<String>> getAllAlias() => _pushInterface.getAllAlias();
